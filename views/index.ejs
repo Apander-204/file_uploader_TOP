@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="main-style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main Page</title>
+</head>
+<body>
+
+    <% if(user) { %>
+        <h3>Welcome, <%= user.username %></h3>
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="document">
+            <button type="submit">Upload</button>
+        </form>
+        <a href="/logout">Log Out</a>
+
+        <h3>A list of your files: </h3>
+        <% for(let i = 0; i < files.length; i++) { %>
+            <h3><%= files[i].filename %></h3>
+        <% } %>
+
+    <% } else { %>
+        <header class="header">
+            <div class="logo">File Uploader</div>
+            <div class="logins">
+                <a href="/register" class="register">Register</a>
+                <a href="/login" class="login">Login</a>
+            </div>
+        </header>
+        <main class="center">
+            <div class="container">
+                <h3 class="container-title">File Uploader</h3>
+                <p class="container-text">Бесплатное хранилище ваших данных в полной безопасности для всей семьи</p>
+                <div class="container-buttons">
+                    <button class="login">Войти</button>
+                    <button class="register">Бесплатная регистрация</button>
+                </div>
+            </div>
+        </main>
+    <% } %>
+    
+</body>
+</html>
