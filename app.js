@@ -7,6 +7,7 @@ const bcrypt = require('bcrypt');
 const db = require('./db/quires');
 const app = express();
 const controller = require('./controllers/Controller');
+const path = require('path');
 
 require('dotenv').config();
 const PORT = process.env.PORT;
@@ -33,7 +34,28 @@ const storage = multer.diskStorage({
     }
 });
 
-const upload = multer({ storage });
+const fileFilter = (req, file, cb) => {
+    const allowedExtensions = ['.txt', '.md', '.json', '.js', '.html', '.css', '.xml', '.csv', '.doc'];
+    const allowedMimeTypes = ['text/plain', 'text/markdown', 'application/json', 'text/javascript', 'text/html', 'text/css', 'application/xml'];
+    
+    const ext = path.extname(file.originalname).toLowerCase();
+    const isTextExtension = allowedExtensions.includes(ext);
+    const isTextMimeType = allowedMimeTypes.includes(file.mimetype);
+    
+    if (isTextExtension || isTextMimeType) {
+        cb(null, true);
+    } else {
+        cb(new Error('Разрешены только текстовые файлы (.txt, .md, .json, .js, .html и т.д.)'), false);
+    }
+}
+
+const upload = multer({
+    storage, 
+    fileFilter,
+    limits: {
+        fileSize: 5 * 1024 * 1024
+    }
+});
 
 app.use(session({
     secret: process.env.SECRET_PASSWORD_SESSION,
@@ -74,6 +96,7 @@ passport.deserializeUser(async (id, done) => {
 app.get("/", controller.getMainPage);
 app.get("/register", controller.getRegister);
 app.get("/login", controller.getLogin);
+app.get("/file/:id", controller.getFileById);
 app.post("/register", controller.postRegister);
 app.post("/login", controller.postLogin);
 app.get("/logout", controller.getLogout);

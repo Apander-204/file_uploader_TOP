@@ -25,14 +25,19 @@ async function createUser(username, password) {
     return rows;
 }
 
-async function addFile(fileName, username) {
-    const { rows } = await pool.query("INSERT INTO files (filename, userid) VALUES ($1, $2)", [fileName, username.id]);
+async function addFile(file, fileContent, username) {
+    const { rows } = await pool.query("INSERT INTO files (filename, content, userid) VALUES ($1, $2, $3)", [file.filename, fileContent, username.id]);
     return rows;
 }
 
 async function findUserFiles(user) {
     const { rows } = await pool.query("SELECT * FROM files WHERE userid = ($1)", [user.id]);
     return rows;
+}
+
+async function findFileById(id) {
+    const { rows } = await pool.query("SELECT * FROM files WHERE id = ($1)", [id]);
+    return rows[0];
 }
 
 module.exports = {
@@ -42,5 +47,6 @@ module.exports = {
     getAllUsers,
     addFile,
     getAllFiles,
-    findUserFiles
+    findUserFiles,
+    findFileById
 }

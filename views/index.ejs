@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="main-style.css">
+    <link rel="stylesheet" href="/main-style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Main Page</title>
@@ -9,17 +9,52 @@
 <body>
 
     <% if(user) { %>
-        <h3>Welcome, <%= user.username %></h3>
-        <form action="/upload" method="post" enctype="multipart/form-data">
-            <input type="file" name="document">
-            <button type="submit">Upload</button>
-        </form>
-        <a href="/logout">Log Out</a>
 
-        <h3>A list of your files: </h3>
-        <% for(let i = 0; i < files.length; i++) { %>
-            <h3><%= files[i].filename %></h3>
-        <% } %>
+        <header class="header">
+            <div class="left">
+                <div class="logo">File Uploader</div>
+                <div class="sections">
+                    <!-- <a href="#">Фотографии</a> -->
+                    <a href="/">Документы</a>
+                </div>
+            </div>
+            <a href="/logout" class="logout">Log Out</a>
+        </header>
+        <div class="full-content">
+            <nav class="navbar">
+                <% if(error) { %>
+                    <div class="error-container">
+                        <p><%= error %></p>
+                    </div>
+                <% } %>
+                <form action="/upload" method="post" enctype="multipart/form-data">
+                    <input type="file" name="document" id="fileInput">
+                    <div class="inputFile">
+                        <label for="fileInput">
+                            <span>+ Загрузить новый файл</span>
+                        </label>
+                        <button type="submit" class="upload-btn">✅</button>
+                    </div>
+                    
+                </form>
+                <div class="files">
+                    <% for(let i = 0; i < files.length; i++) { %>
+                        <div class="file">
+                            <a href="/file/<%= files[i].id %>" class="filename"><%= files[i].filename %></a>
+                        </div>
+                    <% } %>
+                </div>
+            </nav>
+
+            <main class="main-content">
+                <% if(file) { %>
+                    <h1 class="file-title"><%= file.filename%></h1>
+                    <p class="file-text"><%= file.content%></p>
+                <% } %>
+            </main>
+        </div>
+        
+        
 
     <% } else { %>
         <header class="header">
@@ -34,8 +69,8 @@
                 <h3 class="container-title">File Uploader</h3>
                 <p class="container-text">Бесплатное хранилище ваших данных в полной безопасности для всей семьи</p>
                 <div class="container-buttons">
-                    <button class="login">Войти</button>
-                    <button class="register">Бесплатная регистрация</button>
+                    <button class="login"><a href="/login" class="login">Войти</a></button>
+                    <button class="register"><a href="/register" class="register">Бесплатная регистрация</a></button>
                 </div>
             </div>
         </main>
