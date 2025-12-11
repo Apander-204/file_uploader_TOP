@@ -1,6 +1,8 @@
 const { Client } = require("pg");
 require('dotenv').config();
 
+const schema = process.env.SCHEMA_NAME;
+
 const SQL = `
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -26,6 +28,8 @@ async function createTables() {
     port: parseInt(process.env.DB_PORT)
   });
   await client.connect();
+  await client.query(`CREATE SCHEMA IF NOT EXISTS ${schema};`);
+  await client.query(`SET search_path TO ${schema};`);
   await client.query(SQL);
   await client.end();
   console.log("done");
